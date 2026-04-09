@@ -1,0 +1,31 @@
+{
+  "name": "supply-cli",
+  "version": "1.0.0",
+  "description": "Context generator for product/supply properties in sales and marketing",
+  "type": "module",
+  "main": "bin/supply.mjs",
+  "bin": {
+    "supply": "./bin/supply.mjs"
+  },
+  "scripts": {
+    "start": "node bin/supply.mjs",
+    "register": "./register-supply-opencli.sh"
+  },
+  "keywords": [
+    "supply",
+    "product",
+    "context",
+    "sales",
+    "marketing",
+    "cli",
+    "agent-friendly"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

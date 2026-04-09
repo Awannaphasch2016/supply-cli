@@ -1,0 +1,64 @@
+service: supply-generator
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-1
+  stage: ${opt:stage, 'dev'}
+  environment:
+    OPENROUTER_API_KEY: ${env:OPENROUTER_API_KEY}
+    OPENROUTER_MODEL: ${env:OPENROUTER_MODEL, 'openai/gpt-4o-mini'}
+  httpApi:
+    cors: true
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - logs:CreateLogGroup
+            - logs:CreateLogStream
+            - logs:PutLogEvents
+          Resource: "*"
+
+functions:
+  generate-v1:
+    handler: functions/generate-v1.handler
+    timeout: 30
+    memorySize: 512
+    events:
+      - httpApi:
+          path: /supply/generate/v1
+          method: POST
+    environment:
+      FUNCTION_VERSION: v1
+
+  generate-v2:
+    handler: functions/generate-v2.handler
+    timeout: 30
+    memorySize: 512
+    events:
+      - httpApi:
+          path: /supply/generate/v2
+          method: POST
+    environment:
+      FUNCTION_VERSION: v2
+
+  generate-openai:
+    handler: functions/generate-openai.handler
+    timeout: 30
+    memorySize: 512
+    events:
+      - httpApi:
+          path: /supply/generate/openai
+          method: POST
+    environment:
+      FUNCTION_VERSION: openai
+      PROVIDER: openai
+
+plugins:
+  - serverless-offline
+
+custom:
+  serverless-offline:
+    httpPort: 3002
+    host: 0.0.0.0

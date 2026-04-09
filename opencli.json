@@ -1,0 +1,120 @@
+{
+  "name": "supply",
+  "description": "Generate rich product/service context for sales and marketing delivery",
+  "version": "1.0.0",
+  "author": "CLI Team",
+  "repository": "https://github.com/supply-cli",
+  "bin": "./bin/supply.mjs",
+  "keywords": ["product", "context", "marketing", "sales", "llm"],
+  "categories": ["content", "marketing"],
+  "commands": {
+    "generate": {
+      "description": "Generate comprehensive product/service context from basic description",
+      "usage": "supply generate <product-description> [options]",
+      "examples": [
+        {
+          "command": "supply generate \"Project management software for remote teams\" --industry saas --format markdown",
+          "description": "Generate context for a SaaS product"
+        },
+        {
+          "command": "supply generate \"Organic skincare line\" --category b2c --output ./product-context.md",
+          "description": "Generate B2C product context and save to file"
+        }
+      ],
+      "options": {
+        "--template": {
+          "description": "Template to use (generic, saas, physical-product, service)",
+          "type": "string",
+          "default": "generic"
+        },
+        "--industry": {
+          "description": "Industry/vertical (e.g., saas, healthcare, finance)",
+          "type": "string"
+        },
+        "--category": {
+          "description": "Product category (b2b, b2c, enterprise, smb)",
+          "type": "string"
+        },
+        "--price-range": {
+          "description": "Price range (budget, mid-market, premium, enterprise)",
+          "type": "string"
+        },
+        "--format": {
+          "description": "Output format (markdown, json, text)",
+          "type": "string",
+          "default": "markdown"
+        },
+        "--output": {
+          "description": "Save output to file path",
+          "type": "string"
+        },
+        "--verbose": {
+          "description": "Show verbose progress information",
+          "type": "boolean"
+        },
+        "--help": {
+          "description": "Show command help",
+          "type": "boolean"
+        }
+      }
+    },
+    "analyze": {
+      "description": "Analyze existing product data to extract supply context",
+      "usage": "supply analyze [input-file] [options]",
+      "examples": [
+        {
+          "command": "supply analyze product-specs.md --output analysis.md",
+          "description": "Analyze product specifications from file"
+        },
+        {
+          "command": "cat product-data.txt | supply analyze --format json",
+          "description": "Analyze product data from stdin"
+        }
+      ],
+      "options": {
+        "--format": {
+          "description": "Output format (markdown, json, text)",
+          "type": "string",
+          "default": "markdown"
+        },
+        "--output": {
+          "description": "Save output to file path",
+          "type": "string"
+        },
+        "--verbose": {
+          "description": "Show verbose progress information",
+          "type": "boolean"
+        },
+        "--help": {
+          "description": "Show command help",
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "node": ">=18.0.0"
+  },
+  "install": {
+    "npm": "npm install -g supply-cli",
+    "source": "git clone https://github.com/supply-cli && cd supply-cli && npm install && npm link"
+  },
+  "integration": {
+    "pipes_to": ["deliver", "sale-script", "ad-copy", "blog"],
+    "output_format": "text/markdown",
+    "use_cases": [
+      "Product context generation for marketing campaigns",
+      "Sales enablement content creation",
+      "Product positioning documentation",
+      "Marketing copy foundation"
+    ]
+  },
+  "help": {
+    "getting_started": "Start by running 'supply generate \"your product description\"' to create rich product context",
+    "workflows": [
+      "Generate product context → pipe to delivery tools",
+      "Analyze existing product data → enhance with context",
+      "Create context → save to file → use in marketing workflows"
+    ]
+  }
+}
